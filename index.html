@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coaching Center Result Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Result Management</p>
+          <h1>Coaching Center</h1>
+        </div>
+        <nav class="view-switch" aria-label="Page view">
+          <button class="switch-btn active" type="button" data-view="student">Student Search</button>
+          <button class="switch-btn" type="button" data-view="admin">Admin</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="studentView">
+          <div class="hero-copy">
+            <p class="eyebrow">Fast result lookup</p>
+            <h2>Roll number diye instantly result dekho.</h2>
+            <p>Roll number exactly 6 digit. Admin panel theke result add korle ekhane search kore student result dekhte parbe.</p>
+          </div>
+
+          <form class="search-panel" id="searchForm">
+            <label for="studentRoll">Student Roll</label>
+            <div class="inline-form">
+              <input id="studentRoll" name="studentRoll" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" required />
+              <button type="submit">Search</button>
+            </div>
+            <p class="form-hint">Only 6 digit roll accepted.</p>
+          </form>
+
+          <article class="result-card hidden" id="resultCard" aria-live="polite"></article>
+        </section>
+
+        <section class="admin-area hidden" id="adminView">
+          <div class="admin-login" id="loginPanel">
+            <div>
+              <p class="eyebrow">Admin access</p>
+              <h2>Result manage korun</h2>
+              <p>Firebase Authentication-e admin user create korle ei login live database write korte parbe.</p>
+            </div>
+            <form id="loginForm" class="login-form">
+              <label for="adminEmail">Email</label>
+              <input id="adminEmail" type="email" value="admin@coaching.local" required />
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" type="password" value="752002" required />
+              <button type="submit">Login</button>
+            </form>
+          </div>
+
+          <div class="dashboard hidden" id="dashboard">
+            <div class="dashboard-head">
+              <div>
+                <p class="eyebrow">Admin dashboard</p>
+                <h2>Results</h2>
+              </div>
+              <button class="ghost-btn" type="button" id="logoutBtn">Logout</button>
+            </div>
+
+            <form id="resultForm" class="result-form">
+              <div class="form-grid">
+                <label>
+                  Roll
+                  <input id="roll" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" required />
+                </label>
+                <label>
+                  Name
+                  <input id="name" type="text" placeholder="Student name" required />
+                </label>
+                <label>
+                  Batch
+                  <input id="batch" type="text" placeholder="Batch A" required />
+                </label>
+                <label>
+                  Exam
+                  <input id="exam" type="text" placeholder="Model Test 01" required />
+                </label>
+                <label>
+                  Bangla
+                  <input id="bangla" type="number" min="0" max="100" value="0" required />
+                </label>
+                <label>
+                  English
+                  <input id="english" type="number" min="0" max="100" value="0" required />
+                </label>
+                <label>
+                  Math
+                  <input id="math" type="number" min="0" max="100" value="0" required />
+                </label>
+                <label>
+                  Science
+                  <input id="science" type="number" min="0" max="100" value="0" required />
+                </label>
+              </div>
+              <button type="submit" id="saveBtn">Save Result</button>
+            </form>
+
+            <div class="table-tools">
+              <input id="adminFilter" type="search" placeholder="Search roll, name, batch..." />
+              <span id="modeBadge">Local demo mode</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll</th>
+                    <th>Name</th>
+                    <th>Batch</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
